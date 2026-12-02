@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DSS Lokasi SPKLU Baru - Jakarta Selatan</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f1f5f4;
+            --card: #fff;
+            --ink: #0e1b26;
+            --mut: #5d6f7e;
+            --bd: #e2e9e6;
+            --navy: #0b1f2a;
+            --acc: #0d9f6e;
+            --acc-d: #087a54;
+            --acc-s: #e3f6ee;
+            --amb: #f59e0b;
+            --amb-s: #fef3c7;
+            --bad: #dc2626;
+            --bad-s: #fee2e2;
+            --ok: #15803d
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            margin: 0;
+            font: 15px/1.55 "Plus Jakarta Sans", system-ui, "Segoe UI", Roboto, sans-serif;
+            color: var(--ink);
+            background: var(--bg)
+        }
+
+        a {
+            color: inherit
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--acc);
+            outline-offset: 2px
+        }
+
+
+        .hero {
+            background: radial-gradient(900px 300px at 85% -20%, rgba(13, 159, 110, .45), transparent 70%), linear-gradient(160deg, #0b1f2a, #12303d);
+            color: #fff;
+            padding: 44px 20px 58px
+        }
+
+        .hero-in {
+            max-width: 1180px;
+            margin: auto
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12.5px;
+            font-weight: 600;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+            color: #7ee2bd;
+            background: rgba(126, 226, 189, .1);
+            border: 1px solid rgba(126, 226, 189, .25);
+            padding: 5px 12px;
+            border-radius: 99px
+        }
+
+        .hero h1 {
+            margin: 16px 0 8px;
+            font-size: clamp(28px, 5vw, 44px);
+            line-height: 1.1;
+            font-weight: 800;
+            letter-spacing: -.025em;
+            max-width: 760px
+        }
+
+        .hero p {
+            margin: 0;
+            color: #b6c6cf;
+            max-width: 620px
+        }
+
+        .steps {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 26px
+        }
+
+        .steps a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            padding: 8px 16px 8px 8px;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, .08);
+            border: 1px solid rgba(255, 255, 255, .14);
+            transition: background .15s
+        }
+
+        .steps a:hover {
+            background: rgba(255, 255, 255, .16)
+        }
+
+        .steps b {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: var(--acc);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px
+        }
+
+
+        main {
+            max-width: 1180px;
+            margin: -28px auto 0;
+            padding: 0 20px 56px;
+            position: relative
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--bd);
+            border-radius: 18px;
+            padding: 26px;
+            margin-top: 20px;
+            box-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 14px 30px -18px rgba(16, 24, 40, .18)
+        }
+
+        .card:first-child {
+            margin-top: 0
+        }
+
+        .ch {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            margin-bottom: 20px
+        }
+
+        .cn {
+            flex: none;
+            width: 34px;
+            height: 34px;
+            border-radius: 11px;
+            background: var(--acc-s);
+            color: var(--acc-d);
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center
+        }
+
+        .ch h2 {
+            margin: 0;
+            font-size: 20px;
+            letter-spacing: -.01em
+        }
+
+        .ch p {
+            margin: 2px 0 0;
+            color: var(--mut);
+            font-size: 14px
+        }
+
+        .g2 {
+            display: grid;
+            gap: 26px;
+            grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr)
+        }
+
+        .g3 {
+            display: grid;
+            gap: 22px;
+            grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr)
+        }
+
+        .sh {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .05em;
+            color: var(--mut);
+            margin: 0 0 10px
+        }
+
+        button {
+            font: inherit;
+            color: inherit;
+            cursor: pointer;
+            border: 1px solid var(--bd);
+            background: #fff;
+            border-radius: 10px;
+            padding: 8px 14px;
+            font-weight: 600;
+            font-size: 13.5px;
+            transition: all .15s
+        }
+
+        button:hover {
+            border-color: var(--acc);
+            color: var(--acc-d);
+            background: var(--acc-s)
+        }
+
+        button:active {
+            transform: translateY(1px)
+        }
+
+        button.p {
+            background: var(--acc);
+            border-color: var(--acc);
+            color: #fff
+        }
+
+        button.p:hover {
+            background: var(--acc-d);
+            border-color: var(--acc-d);
+            color: #fff
+        }
+
+        .row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 14px
+        }
+
+        .note {
+            color: var(--mut);
+            font-size: 13px
+        }
+
+
+        .legend {
+            font-size: 13px;
+            color: var(--mut);
+            background: var(--bg);
+            border-radius: 10px;
+            padding: 10px 14px;
+            margin-bottom: 12px
+        }
+
+        .sc {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 0 0 14px
+        }
+
+        .sc span {
+            font-size: 12px;
+            background: #fff;
+            border: 1px solid var(--bd);
+            border-radius: 99px;
+            padding: 2px 10px;
+            color: var(--mut)
+        }
+
+        .sc b {
+            color: var(--acc-d)
+        }
+
+        .wrap {
+            overflow-x: auto
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px
+        }
+
+        th,
+        td {
+            padding: 8px 6px;
+            text-align: left;
+            border-bottom: 1px solid var(--bd);
+            white-space: nowrap
+        }
+
+        th {
+            font-weight: 600;
+            color: var(--mut);
+            font-size: 13px
+        }
+
+        select {
+            font: inherit;
+            background: var(--bg);
+            border: 1px solid var(--bd);
+            border-radius: 8px;
+            padding: 5px 6px;
+            color: var(--ink)
+        }
+
+        .mx {
+            min-width: 560px;
+            width: 100%;
+            table-layout: fixed;
+            border-collapse: separate;
+            border-spacing: 6px
+        }
+
+        .mx tr:first-child th:first-child {
+            width: 200px;
+            background: none
+        }
+
+        .mx th,
+        .mx td {
+            text-align: center;
+            border: none;
+            border-radius: 10px;
+            padding: 10px 6px;
+            white-space: normal
+        }
+
+        .mx th {
+            background: var(--bg)
+        }
+
+        .mx .rl {
+            text-align: left;
+            min-width: 150px;
+            color: var(--ink)
+        }
+
+        .mx .rl small {
+            display: block;
+            color: var(--mut);
+            font-weight: 500
+        }
+
+        .mx .dg {
+            background: #e8eeec;
+            color: var(--mut)
+        }
+
+        .mx .lk {
+            font-size: 13px;
+            color: #8aa0ae;
+            background: #f8faf9
+        }
+
+        .mx td.u {
+            background: var(--acc-s)
+        }
+
+        .mx td.d {
+            background: var(--amb-s)
+        }
+
+        .mx select {
+            width: 100%;
+            max-width: 92px;
+            text-align: center;
+            cursor: pointer;
+            padding: 6px 2px;
+            background: rgba(255, 255, 255, .8)
+        }
+
+        .mx select:hover {
+            border-color: var(--acc)
+        }
+
+        .mx td.flag {
+            position: relative
+        }
+
+        .mx td.flag select {
+            border-color: var(--bad);
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(220, 38, 38, .2)
+        }
+
+        .mx td.lk.flag-m {
+            color: var(--bad);
+            font-weight: 700;
+            background: var(--bad-s)
+        }
+
+        .w4 {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px
+        }
+
+        .wr {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            border: 1px solid var(--bd);
+            border-radius: 14px;
+            padding: 14px 16px;
+            background: #fbfdfc
+        }
+
+        .wl {
+            order: 0;
+            display: flex;
+            align-items: center;
+            gap: 6px 8px;
+            flex-wrap: wrap;
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.3
+        }
+
+        .wr b {
+            order: 1;
+            font-size: 26px;
+            line-height: 1.1;
+            font-weight: 800;
+            letter-spacing: -.01em;
+            font-variant-numeric: tabular-nums
+        }
+
+        .wr .bar {
+            order: 2
+        }
+
+        .wsec {
+            margin-top: 26px;
+            padding-top: 22px;
+            border-top: 1px solid var(--bd)
+        }
+
+        .wfoot {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 16px
+        }
+
+        .wfoot details {
+            margin-top: 0
+        }
+
+        .bar {
+            height: 10px;
+            background: var(--bg);
+            border-radius: 99px;
+            overflow: hidden
+        }
+
+        .bar i {
+            display: block;
+            height: 100%;
+            background: linear-gradient(90deg, var(--acc), #34d399);
+            border-radius: 99px;
+            transition: width .3s
+        }
+
+        .tag {
+            font-size: 11px;
+            padding: 1px 8px;
+            border-radius: 99px;
+            background: var(--acc-s);
+            color: var(--acc-d);
+            font-weight: 700
+        }
+
+        .tag.c {
+            background: var(--amb-s);
+            color: #b45309
+        }
+
+        .cr {
+            display: block;
+            padding: 11px 16px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700
+        }
+
+        .cr small {
+            font-weight: 500;
+            opacity: .85;
+            margin-left: 6px
+        }
+
+        .cr.ok {
+            background: var(--acc-s);
+            color: var(--ok)
+        }
+
+        .cr.no {
+            background: var(--bad-s);
+            color: var(--bad)
+        }
+
+        .fix {
+            margin-top: 12px;
+            padding: 12px 14px;
+            border: 1px solid #f3c4c4;
+            background: #fff5f5;
+            border-radius: 12px;
+            font-size: 13px
+        }
+
+        .fix ul {
+            margin: 6px 0 10px;
+            padding-left: 18px
+        }
+
+        .fix b {
+            color: var(--bad)
+        }
+
+
+        .mapbox {
+            position: relative
+        }
+
+        .map {
+            height: 520px;
+            border-radius: 14px;
+            border: 1px solid var(--bd);
+            z-index: 0
+        }
+
+        .empty {
+            position: absolute;
+            inset: 0;
+            z-index: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 30px;
+            background: rgba(241, 245, 244, .82);
+            backdrop-filter: blur(2px);
+            border-radius: 14px;
+            color: var(--mut);
+            font-weight: 600;
+            pointer-events: none
+        }
+
+        .empty.off {
+            display: none
+        }
+
+        .pin {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--navy);
+            color: #fff;
+            border: 2.5px solid #fff;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, .35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font: 800 12.5px "Plus Jakarta Sans", system-ui
+        }
+
+        .pin.big {
+            width: 36px;
+            height: 36px;
+            font-size: 15px;
+            box-shadow: 0 0 0 4px rgba(245, 158, 11, .45), 0 2px 8px rgba(0, 0, 0, .4)
+        }
+
+        .lg {
+            background: #fff;
+            padding: 9px 12px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, .18);
+            font: 600 12px "Plus Jakarta Sans", system-ui;
+            color: var(--ink);
+            line-height: 1.3;
+            max-width: 230px
+        }
+
+        .lg .hd {
+            margin-bottom: 2px
+        }
+
+        .lg i.gr {
+            display: block;
+            height: 8px;
+            width: 100%;
+            min-width: 150px;
+            margin: 5px 0 3px;
+            border-radius: 99px;
+            background: linear-gradient(90deg, hsl(0 65% 40%), hsl(60 65% 40%), hsl(125 65% 40%))
+        }
+
+        .lg .ends {
+            display: flex;
+            justify-content: space-between;
+            color: var(--mut);
+            font-weight: 500;
+            margin-bottom: 6px
+        }
+
+        .sy {
+            flex: none;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block
+        }
+
+        .sy.ln {
+            border-radius: 0;
+            height: 0;
+            width: 18px;
+            border-top: 2px dashed #0d9f6e
+        }
+
+        .sy.pn {
+            width: 18px;
+            height: 18px;
+            background: var(--navy);
+            color: #fff;
+            font: 800 10px/18px "Plus Jakarta Sans", system-ui;
+            text-align: center;
+            font-style: normal;
+            border: 1.5px solid #fff;
+            box-shadow: 0 0 0 1px #0003
+        }
+
+
+        #msg {
+            min-height: 20px;
+            font-size: 13px;
+            color: var(--bad);
+            margin-bottom: 6px
+        }
+
+        .cl {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 430px;
+            overflow: auto;
+            padding-right: 2px
+        }
+
+        .cd {
+            display: grid;
+            grid-template-columns: 34px 1fr auto;
+            gap: 10px;
+            align-items: center;
+            border: 1px solid var(--bd);
+            border-radius: 12px;
+            padding: 9px 10px;
+            cursor: pointer;
+            transition: border-color .15s, background .15s
+        }
+
+        .cd:hover {
+            border-color: var(--acc);
+            background: #f7fcfa
+        }
+
+        .lb {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: var(--navy);
+            color: #fff;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center
+        }
+
+        .cd b {
+            display: block;
+            font-size: 14px
+        }
+
+        .cd small {
+            color: var(--mut);
+            font-size: 12px;
+            display: block;
+            line-height: 1.35
+        }
+
+        .cd button {
+            padding: 4px 9px;
+            color: var(--bad)
+        }
+
+        .cd button:hover {
+            background: var(--bad-s);
+            border-color: var(--bad);
+            color: var(--bad)
+        }
+
+        .cempty {
+            border: 1.5px dashed var(--bd);
+            border-radius: 12px;
+            padding: 22px;
+            text-align: center;
+            color: var(--mut);
+            font-size: 13.5px
+        }
+
+
+        .win {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            align-items: center;
+            background: linear-gradient(135deg, #0b1f2a, #14404a);
+            color: #fff;
+            border-radius: 16px;
+            padding: 18px 22px;
+            margin-bottom: 22px
+        }
+
+        .win small {
+            color: #7ee2bd;
+            font-weight: 700;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+            font-size: 11.5px
+        }
+
+        .win h3 {
+            margin: 2px 0 8px;
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -.01em
+        }
+
+        .win h3 span {
+            font-weight: 500;
+            font-size: 14px;
+            color: #b6c6cf;
+            margin-left: 6px
+        }
+
+        .win .wv {
+            text-align: right
+        }
+
+        .win .wv b {
+            display: block;
+            font-size: 34px;
+            line-height: 1;
+            font-weight: 800;
+            color: #fbbf24
+        }
+
+        .win .wv small {
+            color: #b6c6cf;
+            text-transform: none;
+            letter-spacing: 0;
+            font-weight: 500
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px
+        }
+
+        .chips span {
+            font-size: 12px;
+            border-radius: 99px;
+            padding: 2px 10px;
+            background: var(--bg);
+            color: var(--mut);
+            font-weight: 600
+        }
+
+        .win .chips span {
+            background: rgba(255, 255, 255, .12);
+            color: #e6eef2
+        }
+
+        .rl2 {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-height: 520px;
+            overflow: auto;
+            padding-right: 2px
+        }
+
+        .rk {
+            display: grid;
+            grid-template-columns: 34px 1fr;
+            gap: 12px;
+            border: 1px solid var(--bd);
+            border-radius: 12px;
+            padding: 10px 12px;
+            cursor: pointer;
+            transition: border-color .15s
+        }
+
+        .rk:hover {
+            border-color: var(--acc)
+        }
+
+        .rk.top {
+            background: #fffaf0;
+            border-color: #f6d98a
+        }
+
+        .rb {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            color: #fff;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center
+        }
+
+        .rkt {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 8px;
+            margin-bottom: 5px
+        }
+
+        .rkt b {
+            font-size: 14.5px
+        }
+
+        .rkt small {
+            color: var(--mut);
+            font-weight: 500;
+            margin-left: 4px
+        }
+
+        .rkt .v {
+            font-weight: 800;
+            font-variant-numeric: tabular-nums
+        }
+
+        .tk {
+            height: 8px;
+            background: var(--bg);
+            border-radius: 99px;
+            overflow: hidden;
+            margin-bottom: 7px
+        }
+
+        .fl {
+            height: 100%;
+            border-radius: 99px
+        }
+
+        .rk .chips span {
+            font-size: 11.5px;
+            padding: 1px 8px
+        }
+
+
+        details.dt {
+            margin-top: 22px;
+            border: 1px solid var(--bd);
+            border-radius: 14px;
+            background: #fafcfb
+        }
+
+        details.dt summary,
+        details.dd summary {
+            cursor: pointer;
+            list-style: none;
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--acc-d);
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        details summary::-webkit-details-marker {
+            display: none
+        }
+
+        details summary::before {
+            content: "\25B8";
+            font-size: 12px;
+            transition: transform .15s
+        }
+
+        details[open]>summary::before {
+            transform: rotate(90deg)
+        }
+
+        details.dt .in {
+            padding: 0 18px 20px
+        }
+
+        details.dd {
+            margin-top: 14px;
+            border: 1px solid var(--bd);
+            border-radius: 12px;
+            background: #fafcfb
+        }
+
+        details.dd summary {
+            font-size: 13px;
+            padding: 9px 14px
+        }
+
+        details.dd .in {
+            padding: 0 16px 18px;
+            font-size: 13px;
+            color: var(--ink)
+        }
+
+        details.dd .in .st {
+            margin-top: 20px
+        }
+
+        details.dd .in .st:first-child {
+            margin-top: 6px
+        }
+
+        details.dd .in .note {
+            color: var(--mut)
+        }
+
+        .itn {
+            margin: 16px 0 6px;
+            font-weight: 700;
+            font-size: 13px
+        }
+
+        details.dd details.dd {
+            background: #fff;
+            margin: 10px 0 0
+        }
+
+        .st {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 24px 0 2px;
+            font-size: 15.5px
+        }
+
+        .sn {
+            width: 22px;
+            height: 22px;
+            border: 1.5px solid var(--acc);
+            border-radius: 99px;
+            color: var(--acc-d);
+            font-size: 12px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex: none
+        }
+
+        .tw {
+            overflow-x: auto;
+            border: 1px solid var(--bd);
+            border-radius: 10px;
+            background: #fff
+        }
+
+        .d .num {
+            text-align: right;
+            font-variant-numeric: tabular-nums
+        }
+
+        .d tbody tr:last-child td {
+            border-bottom: none
+        }
+
+        .d .tot td {
+            font-weight: 700;
+            border-top: 1px solid var(--bd)
+        }
+
+        .ibr {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px
+        }
+
+        .ib {
+            border: 1px solid var(--bd);
+            border-radius: 10px;
+            padding: 12px 16px;
+            background: #fff
+        }
+
+        .ib h4 {
+            margin: 0 0 8px;
+            font-size: 13px;
+            color: var(--mut);
+            font-weight: 600
+        }
+
+        .ib h4 span {
+            color: var(--acc-d);
+            font-weight: 800
+        }
+
+        .ib ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            font-size: 14px
+        }
+
+        .ib li {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 3px 0;
+            border-bottom: 1px dotted var(--bd)
+        }
+
+        .ib li:last-child {
+            border: none
+        }
+
+        .leaflet-tile-pane {
+            filter: grayscale(.55) brightness(1.04) contrast(.95)
+        }
+
+        .leaflet-control-layers {
+            font: 500 13px/1.3 "Plus Jakarta Sans", system-ui;
+            border-radius: 10px
+        }
+
+        .leaflet-control-layers-expanded {
+            padding: 8px 12px
+        }
+
+        .leaflet-control-layers label {
+            margin: 4px 0
+        }
+
+        .lbl {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .sw {
+            width: 20px;
+            display: flex;
+            justify-content: center;
+            flex: none
+        }
+
+        .leaflet-control-layers label>span {
+            display: flex;
+            align-items: center
+        }
+
+        .leaflet-control-layers-selector {
+            margin: 0 8px 0 0
+        }
+
+        .leaflet-popup-content {
+            font: 13px/1.5 "Plus Jakarta Sans", system-ui
+        }
+
+        footer.n {
+            margin-top: 20px;
+            color: var(--mut);
+            font-size: 13px;
+            padding: 0 6px;
+            text-align: center
+        }
+
+        @media(max-width:980px) {
+
+            .g2,
+            .g3 {
+                grid-template-columns: 1fr
+            }
+
+            .map {
+                height: 420px
+            }
+
+            .w4 {
+                grid-template-columns: repeat(2, minmax(0, 1fr))
+            }
+        }
+
+        @media(max-width:640px) {
+            .w4 {
+                grid-template-columns: 1fr
+            }
+
+            .card {
+                padding: 18px
+            }
+
+            .ibr {
+                grid-template-columns: 1fr
+            }
+
+            .map {
+                height: 360px
+            }
+
+            .hero {
+                padding: 34px 18px 54px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="hero">
+        <div class="hero-in">
+            <span class="eyebrow">Sistem Pendukung Keputusan AHP-TOPSIS dengan GIS</span>
+            <h1>Di mana SPKLU berikutnya sebaiknya dibangun?</h1>
+            <p>Atur bobot kriteria, pilih titik kandidat di Jakarta Selatan lewat peta, lalu lihat peringkatnya langsung
+                di peta hasil.</p>
+            <nav class="steps"><a href="#s1"><b>1</b>Bobot kriteria</a><a href="#s2"><b>2</b>Pilih lokasi</a><a
+                    href="#s3"><b>3</b>Hasil peringkat</a></nav>
+        </div>
+    </div>
+
+    <main>
+        <section class="card" id="s1">
+            <div class="ch">
+                <div class="cn">1</div>
+                <div>
+                    <h2>Bobot kriteria (AHP)</h2>
+                    <p>Bandingkan seberapa penting tiap kriteria. Segitiga bawah terisi otomatis dengan kebalikannya.
+                    </p>
+                </div>
+            </div>
+            <div class="legend">Baca per baris: angka <b>lebih dari 1</b> (sel hijau) berarti kriteria di baris lebih
+                penting daripada kolom. Pecahan seperti 1/3 (sel kuning) berarti kolom yang lebih penting.</div>
+            <div class="sc"><span><b>1</b> sama penting</span><span><b>3</b> sedikit lebih penting</span><span><b>5</b>
+                    jelas lebih penting</span><span><b>7</b> sangat jelas</span><span><b>9</b>
+                    mutlak</span><span><b>2/4/6/8</b> nilai antara</span></div>
+            <div class="wrap">
+                <table class="mx" id="mx"></table>
+            </div>
+            <div class="row"><button id="rstW">Kembalikan bobot bawaan</button></div>
+            <div class="wsec">
+                <p class="sh">Bobot hasil</p>
+                <div class="w4" id="weights"></div>
+                <div class="wfoot">
+                    <div id="cr"></div>
+                    <details class="dd">
+                        <summary>Detail perhitungan AHP</summary>
+                        <div class="in" id="ahpd"></div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <section class="card" id="s2">
+            <div class="ch">
+                <div class="cn">2</div>
+                <div>
+                    <h2>Pilih lokasi kandidat</h2>
+                    <p>Klik peta untuk menambah kandidat (dipetakan ke titik grid 250 m terdekat). Minimal 2, maksimal
+                        10.</p>
+                </div>
+            </div>
+            <div class="g3">
+                <div class="mapbox">
+                    <div id="map1" class="map"></div>
+                </div>
+                <div>
+                    <p class="sh">Kandidat terpilih</p>
+                    <div id="msg"></div>
+                    <div class="cl" id="cl"></div>
+                    <div class="row"><button id="rstA">Kandidat contoh</button><button id="clrA">Hapus semua</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="card" id="s3">
+            <div class="ch">
+                <div class="cn">3</div>
+                <div>
+                    <h2>Hasil peringkat (TOPSIS)</h2>
+                    <p>Diperbarui otomatis setiap bobot atau kandidat berubah.</p>
+                </div>
+            </div>
+            <div id="winner"></div>
+            <div class="g3">
+                <div class="mapbox">
+                    <div id="map2" class="map"></div>
+                    <div id="m2empty" class="empty">Pilih minimal 2 kandidat di langkah 2 untuk melihat peringkat di
+                        peta.</div>
+                </div>
+                <div>
+                    <p class="sh">Peringkat</p>
+                    <div class="rl2" id="rank"></div>
+                </div>
+            </div>
+            <details class="dt" id="dt">
+                <summary>Lihat langkah perhitungan TOPSIS</summary>
+                <div class="in" id="steps"></div>
+            </details>
+        </section>
+
+        <footer class="n">Davin Pratama (535240027) - Karel Felix Juanito (535240020) - Christy Jones (535240070)
+        </footer>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <script>
+        const C = [
+            { k: 'C1', n: 'Jarak SPKLU', t: 'b', key: 'c1_dist', u: ' m' },
+            { k: 'C2', n: 'Jarak gardu', t: 'c', key: 'c2_dist', u: ' m' },
+            { k: 'C3', n: 'Jarak jalan arteri', t: 'c', key: 'c3_dist', u: ' m' },
+            { k: 'C4', n: 'Pusat aktivitas', t: 'b', key: 'c4_jumlah', u: '' }
+        ];
+        const N = C.length, RI = { 1: 0, 2: 0, 3: .58, 4: .9, 5: 1.12, 6: 1.24, 7: 1.32, 8: 1.41, 9: 1.45 };
+
+        const DEF = { '0-1': 2, '0-2': 4, '0-3': 1, '1-2': 1, '1-3': -1, '2-3': -2 };
+        const DEF_IDS = [1991, 745, 1253, 2010, 775, 463, 751];
+        const MAXALT = 10, SNAP = 200, LET = 'ABCDEFGHIJ';
+
+        let pw = {}, alts = [], lab = {}, feats = [], byId = {}, SUG = [], curW = null, lastSig = '';
+        const $ = id => document.getElementById(id);
+        const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const f = (x, d = 3) => Number.isFinite(x) ? x.toFixed(d) : '-';
+        const fv = v => Math.round(v).toLocaleString('id-ID');
+        const sci = x => {
+            const [m, e] = x.toExponential(2).split('e');
+            return `${m.replace('.', ',')} &times; 10<sup>${e.replace('+', '').replace('-', '&minus;')}</sup>`;
+        };
+        const tint = s => s > 0 ? 'u' : s < 0 ? 'd' : '';
+        const sv = s => s >= 0 ? s + 1 : 1 / (1 - s);
+        const fr = v => v >= 0.999 ? String(Math.round(v)) : '1/' + Math.round(1 / v);
+        const vals = id => C.map(c => `${c.k}: ${fv(byId[id][c.key])}${c.u}`);
+        const chips = id => `<div class="chips">${vals(id).map(t => `<span>${t}</span>`).join('')}</div>`;
+        const popVals = id => C.map(c => `${c.k} ${c.n}: <b>${fv(byId[id][c.key])}${c.u}</b>`).join('<br>');
+        const scol = t => `hsl(${Math.round(t * 125)} 65% 40%)`;
+
+        // tiles lokal (hasil QGIS) dulu, kalau tile tidak ada / gagal dimuat, otomatis pakai peta Leaflet (OSM online)
+        const OSM_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+        const TilesWithFallback = L.TileLayer.extend({
+            createTile(coords, done) {
+                const tile = L.TileLayer.prototype.createTile.call(this, coords, done);
+                const origErr = tile.onerror;
+                tile.onerror = e => {
+                    if (!tile._fb) {
+                        tile._fb = true;
+                        tile.src = L.Util.template(OSM_URL, coords);
+                    } else if (origErr) origErr.call(tile, e);
+                };
+                return tile;
+            }
+        });
+
+        // peta 
+        function mkMap(id) {
+            const m = L.map(id, {
+                preferCanvas: true, scrollWheelZoom: false,
+                minZoom: 11, maxZoom: 16,
+                maxBounds: [[-6.45, 106.65], [-6.12, 106.95]], maxBoundsViscosity: 1.0
+            }).setView([-6.28, 106.81], 12);
+            new TilesWithFallback('tiles/{z}/{x}/{y}.png', { minZoom: 11, maxZoom: 16, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(m);
+            m.on('click', () => m.scrollWheelZoom.enable());
+            m.on('mouseout', () => m.scrollWheelZoom.disable());
+            return m;
+        }
+        const map1 = mkMap('map1'), map2 = mkMap('map2');
+        const ctl1 = L.control.layers(null, {}, { collapsed: true, position: 'bottomleft' }).addTo(map1);
+        const ctl2 = L.control.layers(null, {}, { collapsed: true, position: 'bottomleft' }).addTo(map2);
+        const altLayer1 = L.layerGroup().addTo(map1), altLayer2 = L.layerGroup().addTo(map2);
+        let m2 = {};
+        const dotSy = c => `<i class="sy" style="background:${c}"></i>`;
+        const lineSy = '<i class="sy ln"></i>';
+        const pinSy = t => `<i class="sy pn">${t}</i>`;
+        const LBL = (sym, t) => `<span class="lbl"><span class="sw">${sym}</span>${t}</span>`;
+        ctl1.addOverlay(altLayer1, LBL(pinSy('A'), 'Kandidat terpilih'));
+        ctl2.addOverlay(altLayer2, LBL(pinSy('1'), 'Peringkat (angka)'));
+        const pinIcon = (txt, bg, big) => L.divIcon({ className: '', html: `<div class="pin${big ? ' big' : ''}" style="background:${bg}">${txt}</div>`, iconSize: big ? [36, 36] : [28, 28], iconAnchor: big ? [18, 18] : [14, 14] });
+
+        const scoreLg = L.control({ position: 'bottomright' });
+        scoreLg.onAdd = () => { const d = L.DomUtil.create('div', 'lg'); d.innerHTML = '<div class="hd">Skor preferensi (V)</div><i class="gr"></i><div class="ends" style="margin:0"><span>rendah</span><span>tinggi</span></div>'; return d; };
+        scoreLg.addTo(map2);
+
+        function drawPins1() {
+            altLayer1.clearLayers();
+            alts.forEach(id => {
+                const p = byId[id];
+                L.marker([p.lat, p.lon], { icon: pinIcon(lab[id], '#0b1f2a'), zIndexOffset: 500 })
+                    .bindPopup(`<b>Lokasi ${lab[id]}</b> &middot; titik ${id}<br>${popVals(id)}`).addTo(altLayer1);
+            });
+        }
+
+        // AHP
+        function buildPairs() {
+            let h = '<tr><th></th>' + C.map(c => `<th>${c.k}</th>`).join('') + '</tr>';
+            for (let i = 0; i < N; i++) {
+                h += `<tr><th class="rl">${C[i].k}<small>${C[i].n}</small></th>`;
+                for (let j = 0; j < N; j++) {
+                    if (i === j) { h += '<td class="dg">1</td>'; continue }
+                    if (i < j) {
+                        const key = i + '-' + j; pw[key] = DEF[key] || 0;
+                        let o = '';
+                        for (let s = 8; s >= -8; s--) o += `<option value="${s}"${s === pw[key] ? ' selected' : ''}>${fr(sv(s))}</option>`;
+                        h += `<td class="${tint(pw[key])}" id="mx-${i}-${j}"><select data-p="${key}" aria-label="${C[i].n} dibanding ${C[j].n}">${o}</select></td>`;
+                    } else {
+                        h += `<td class="lk" id="mx-l-${i}-${j}">${fr(1 / sv(pw[j + '-' + i]))}</td>`;
+                    }
+                }
+                h += '</tr>';
+            }
+            $('mx').innerHTML = h;
+        }
+        function ahp() {
+            const A = Array.from({ length: N }, () => Array(N).fill(1));
+            for (const k in pw) { const [i, j] = k.split('-').map(Number), v = sv(+pw[k]); A[i][j] = v; A[j][i] = 1 / v; }
+            const sq = M => M.map((r, i) => r.map((_, j) => r.reduce((a, _, k) => a + M[i][k] * M[k][j], 0)));
+            let M = A, w = null, used = 0; const hist = [];
+            for (let it = 0; it < 30; it++) {
+                used = it + 1;
+                M = sq(M);
+                const mx = Math.max(...M.flat());
+                M = M.map(r => r.map(v => v / mx));
+                const rs = M.map(r => r.reduce((a, v) => a + v, 0)), t = rs.reduce((a, v) => a + v, 0);
+                const nw = rs.map(v => v / t);
+                const diff = w ? Math.max(...nw.map((v, i) => Math.abs(v - w[i]))) : null;
+                const done = w && diff < 1e-9;
+                hist.push({ M: M.map(r => r.slice()), rs, w: nw, diff });
+                w = nw;
+                if (done) break;
+            }
+            const lam = A.reduce((a, r, i) => a + r.reduce((b, v, j) => b + v * w[j], 0) / w[i], 0) / N;
+            const ci = (lam - N) / (N - 1), cr = ci / RI[N];
+            const dev = [];
+            for (let i = 0; i < N; i++)for (let j = i + 1; j < N; j++)dev.push({ i, j, d: Math.abs(Math.log(A[i][j] / (w[i] / w[j]))) });
+            dev.sort((a, b) => b.d - a.d);
+            return { w, lam, ci, cr, dev, A, used, hist };
+        }
+        function renderAHP() {
+            const { w, lam, ci, cr, dev, A, used, hist } = ahp(), ok = cr <= 0.1;
+            document.querySelectorAll('#mx .flag, #mx .flag-m').forEach(t => t.classList.remove('flag', 'flag-m'));
+            let fn = '';
+            if (!ok) {
+                const top = dev.slice(0, 2);
+                SUG = top.map(d => { const r = w[d.i] / w[d.j]; let b = 0, bd = 1e9; for (let q = -8; q <= 8; q++) { const e = Math.abs(Math.log(sv(q) / r)); if (e < bd) { bd = e; b = q } } return { key: d.i + '-' + d.j, i: d.i, j: d.j, s: b } });
+                top.forEach(d => { $(`mx-${d.i}-${d.j}`).classList.add('flag'); $(`mx-l-${d.j}-${d.i}`).classList.add('flag-m') });
+                fn = `<div class="fix"><b>Sel merah paling mengganggu konsistensi.</b> Saran nilai terdekat dengan bobot saat ini:<ul>${SUG.map(g => `<li>${C[g.i].k} vs ${C[g.j].k}: sekarang <b>${fr(sv(+pw[g.key]))}</b>, disarankan <b>${fr(sv(g.s))}</b></li>`).join('')}</ul><button class="p" id="fix">Terapkan saran</button></div>`;
+            }
+            $('cr').innerHTML = `<div class="cr ${ok ? 'ok' : 'no'}">CR = ${f(cr)} &middot; ${ok ? 'Konsisten' : 'Belum konsisten'}<small>batas konsisten CR &le; 0,1</small></div>${fn}`;
+            const Aw = A.map(r => r.reduce((a, v, j) => a + v * w[j], 0)), lr = Aw.map((v, i) => v / w[i]);
+            const K = C.map(c => c.k), nmC = i => `${C[i].k} ${C[i].n}`;
+            const iterD = `<details class="dd"><summary>Lihat tiap iterasi (${used} iterasi)</summary><div class="in"><p class="note" style="margin:6px 0 0">Tiap iterasi: matriks sebelumnya dikuadratkan, dibagi nilai terbesarnya, lalu jumlah tiap baris dinormalkan menjadi bobot. Iterasi berhenti saat selisih bobot terbesar &lt; 10<sup>-9</sup>.</p>` +
+                hist.map((h, k) => `<p class="itn">Iterasi ${k + 1}${h.diff === null ? '' : ' &middot; selisih maks dari iterasi sebelumnya = ' + sci(h.diff)}${k === hist.length - 1 ? ' &middot; konvergen' : ''}</p>` +
+                    TB(['Kriteria', ...K, 'Jumlah baris', 'Bobot'], h.M.map((r, i) => TR([nmC(i), ...r.map(v => f(v, 4)), f(h.rs[i], 4), f(h.w[i], 4)])))).join('') + `</div></details>`;
+            $('ahpd').innerHTML =
+                H(1, 'Matriks Perbandingan Berpasangan (A)', 'Diisi dari dropdown di atas. Nilai a<sub>ji</sub> = 1 / a<sub>ij</sub>.') +
+                TB(['Kriteria', ...K], A.map((r, i) => TR([nmC(i), ...r.map(v => fr(v))]))) +
+                H(2, 'Bobot Prioritas (Eigenvector)', 'Vektor eigen utama matriks A, dicari dengan iterasi pangkat (A dikuadratkan berulang, dinormalkan) sampai stabil. Konvergen dalam ' + used + ' iterasi, lalu dinormalkan agar jumlahnya 1.') +
+                TB(['Kriteria', 'Bobot (w)', 'Persen'], [...C.map((c, i) => TR([nmC(i), f(w[i], 4), f(w[i] * 100, 2) + '%'])), TR(['Total', f(w.reduce((a, b) => a + b, 0), 4), '100%'], 'tot')]) + iterD +
+                H(3, 'Uji Konsistensi: &lambda;max', 'Setiap baris A dikalikan vektor w, lalu dibagi bobotnya: &lambda;<sub>i</sub> = (A&middot;w)<sub>i</sub> / w<sub>i</sub>. &lambda;max adalah rata-rata semua &lambda;<sub>i</sub>.') +
+                TB(['Kriteria', 'w', '(A&middot;w)', '&lambda;<sub>i</sub>'], [...C.map((c, i) => TR([nmC(i), f(w[i], 4), f(Aw[i], 4), f(lr[i], 4)])), TR(['&lambda;max (rata-rata)', '', '', f(lam, 4)], 'tot')]) +
+                H(4, 'Consistency Index (CI) &amp; Ratio (CR)', 'CI = (&lambda;max &minus; n) / (n &minus; 1), dan CR = CI / RI. Matriks dianggap konsisten bila CR &le; 0,1.') +
+                TB(['Besaran', 'Perhitungan', 'Nilai'], [
+                    TR(['n', 'jumlah kriteria', N]),
+                    TR(['CI', `(${f(lam, 4)} &minus; ${N}) / (${N} &minus; 1)`, f(ci, 4)]),
+                    TR(['RI', `tabel Saaty untuk n = ${N}`, RI[N]]),
+                    TR(['CR', `${f(ci, 4)} / ${RI[N]}`, f(cr, 4)], 'tot'),
+                    TR(['Kesimpulan', 'CR ' + (ok ? '&le;' : '&gt;') + ' 0,1', ok ? 'Konsisten' : 'Belum konsisten'])
+                ]);
+            const mxw = Math.max(...w);
+            $('weights').innerHTML = C.map((c, i) => `<div class="wr"><span class="wl">${c.k} ${c.n}<span class="tag${c.t === 'c' ? ' c' : ''}">${c.t === 'c' ? 'cost' : 'benefit'}</span></span>
+    <div class="bar"><i style="width:${w[i] / mxw * 100}%"></i></div><b>${f(w[i] * 100, 1)}%</b></div>`).join('');
+            curW = w;
+            return { w, ok };
+        }
+
+        // TOPSIS
+        function topsis(w) {
+            const X = alts.map(id => C.map(c => byId[id][c.key]));
+            const nr = C.map((_, j) => Math.sqrt(X.reduce((a, x) => a + x[j] ** 2, 0)) || 1);
+            const R = X.map(x => x.map((v, j) => v / nr[j]));
+            const V = R.map(r => r.map((v, j) => v * w[j]));
+            const Ap = C.map((c, j) => { const col = V.map(r => r[j]); return c.t === 'b' ? Math.max(...col) : Math.min(...col) });
+            const An = C.map((c, j) => { const col = V.map(r => r[j]); return c.t === 'b' ? Math.min(...col) : Math.max(...col) });
+            const P = V.map(r => {
+                const dp = Math.sqrt(r.reduce((a, v, j) => a + (v - Ap[j]) ** 2, 0));
+                const dn = Math.sqrt(r.reduce((a, v, j) => a + (v - An[j]) ** 2, 0));
+                return { dp, dn, v: (dp + dn) ? dn / (dp + dn) : 0 };
+            });
+            const order = P.map((_, i) => i).sort((a, b) => P[b].v - P[a].v);
+            return { X, nr, R, V, Ap, An, P, order };
+        }
+        const nm = i => `${lab[alts[i]]} (${alts[i]})`;
+        const H = (n, t, d) => `<h3 class="st"><span class="sn">${n}</span>${t}</h3><p class="note" style="margin:0 0 10px">${d}</p>`;
+        const TB = (h, r) => `<div class="tw"><table class="d"><thead><tr>${h.map((x, i) => `<th${i ? ' class="num"' : ''}>${x}</th>`).join('')}</tr></thead><tbody>${r.join('')}</tbody></table></div>`;
+        const TR = (c, cls = '') => `<tr${cls ? ` class="${cls}"` : ''}>${c.map((x, i) => `<td${i ? ' class="num"' : ''}>${x}</td>`).join('')}</tr>`;
+        const BX = (l, t, it) => `<div class="ib"><h4><span>${l}</span>, ${t}</h4><ul>${it.map(([a, b]) => `<li><span>${a}</span><span>${b}</span></li>`).join('')}</ul></div>`;
+
+        function renderResult() {
+            const { w, ok } = renderAHP();
+            const enough = alts.length >= 2;
+            $('m2empty').classList.toggle('off', enough);
+            altLayer2.clearLayers(); m2 = {};
+            if (!enough) {
+                $('winner').innerHTML = '';
+                $('rank').innerHTML = '<div class="cempty">Belum ada peringkat. Tambahkan minimal 2 kandidat di langkah 2.</div>';
+                $('steps').innerHTML = '';
+                lastSig = '';
+                return;
+            }
+            const D = topsis(w), K = C.map(c => c.k), M = (X, i) => TR([nm(i), ...X.map(v => f(v, 4))]);
+            const vs = D.P.map(p => p.v), vmax = Math.max(...vs), vmin = Math.min(...vs);
+            const tOf = v => vmax === vmin ? 1 : (v - vmin) / (vmax - vmin);
+            const rankOf = {}; D.order.forEach((i, r) => rankOf[i] = r + 1);
+
+            // pemenang
+            const b = D.order[0], bid = alts[b];
+            $('winner').innerHTML = `<div class="win"><div><small>Rekomendasi lokasi terbaik</small><h3>Lokasi ${lab[bid]}<span>titik ${bid}</span></h3>${chips(bid)}</div><div class="wv"><b>${f(D.P[b].v, 4)}</b><small>skor preferensi V</small></div></div>` +
+                (ok ? '' : '<p class="note" style="color:var(--bad);margin:-8px 0 16px">Perhatian: CR bobot AHP masih di atas 0,1, jadi bobot yang dipakai belum konsisten.</p>');
+
+            // daftar peringkat
+            $('rank').innerHTML = D.order.map((i, r) => {
+                const id = alts[i], col = scol(tOf(D.P[i].v));
+                return `<div class="rk${r ? '' : ' top'}" data-id="${id}"><span class="rb" style="background:${col}">${r + 1}</span><div><div class="rkt"><span><b>Lokasi ${lab[id]}</b><small>titik ${id}</small></span><span class="v">${f(D.P[i].v, 4)}</span></div><div class="tk"><div class="fl" style="width:${D.P[i].v / vmax * 100}%;background:${col}"></div></div>${chips(id)}</div></div>`;
+            }).join('');
+
+            // peta hasil
+            alts.forEach((id, i) => {
+                const p = byId[id], r = rankOf[i], col = scol(tOf(D.P[i].v));
+                m2[id] = L.marker([p.lat, p.lon], { icon: pinIcon(r, col, r === 1), zIndexOffset: 2000 - r * 10 })
+                    .bindPopup(`<b>Peringkat ${r}: Lokasi ${lab[id]}</b> &middot; titik ${id}<br>Skor V: <b>${f(D.P[i].v, 4)}</b><br>${popVals(id)}`).addTo(altLayer2);
+            });
+            const sig = alts.slice().sort().join(',');
+            if (sig !== lastSig) {
+                lastSig = sig;
+                map2.fitBounds(L.latLngBounds(alts.map(id => [byId[id].lat, byId[id].lon])).pad(.4), { maxZoom: 15 });
+            }
+
+            // langkah perhitungan (didalam <details>)
+            let h = H(1, 'Bobot Kriteria', 'Bobot hasil AHP.') + TB(['Kriteria', 'Jenis', 'Bobot (w)'], [...C.map((c, j) => TR([`${c.k} ${c.n}`, c.t === 'c' ? 'Cost' : 'Benefit', f(w[j], 4)])), TR(['Total', '', f(w.reduce((a, b) => a + b, 0), 4)], 'tot')]);
+            h += H(2, 'Matriks Ternormalisasi', 'r<sub>ij</sub> = x<sub>ij</sub> / &radic;(&Sigma; x<sub>ij</sub>&sup2;), setiap nilai dibagi akar jumlah kuadrat kolomnya.') + TB(['Lokasi', ...K], [...alts.map((_, i) => M(D.R[i], i)), TR(['Pembagi', ...D.nr.map(v => f(v, 4))], 'tot')]);
+            h += H(3, 'Matriks Ternormalisasi Terbobot', 'y<sub>ij</sub> = w<sub>j</sub> x r<sub>ij</sub>, matriks ternormalisasi dikalikan bobot tiap kriteria.') + TB(['Lokasi', ...K], alts.map((_, i) => M(D.V[i], i)));
+            h += H(4, 'Solusi Ideal Positif &amp; Negatif', 'A&#8314; diambil dari nilai terbaik tiap kolom (maksimum untuk benefit, minimum untuk cost), dan A&#8315; sebaliknya.') + `<div class="ibr">${BX('A&#8314;', 'Solusi Ideal Positif', C.map((c, j) => [`${c.k} ${c.n}`, f(D.Ap[j], 4)]))}${BX('A&#8315;', 'Solusi Ideal Negatif', C.map((c, j) => [`${c.k} ${c.n}`, f(D.An[j], 4)]))}</div>`;
+            h += H(5, 'Jarak ke Solusi Ideal', 'D&#8314; = jarak Euclidean ke A&#8314;, D&#8315; = jarak Euclidean ke A&#8315;.') + `<div class="ibr">${BX('D&#8314;', 'Jarak ke Solusi Ideal Positif', D.P.map((p, i) => [nm(i), f(p.dp, 4)]))}${BX('D&#8315;', 'Jarak ke Solusi Ideal Negatif', D.P.map((p, i) => [nm(i), f(p.dn, 4)]))}</div>`;
+            h += H(6, 'Nilai Preferensi &amp; Ranking', 'V<sub>i</sub> = D&#8315; / (D&#8314; + D&#8315;), nilai tertinggi menunjukkan lokasi terbaik.') + TB(['Rank', 'Lokasi', 'Nilai Preferensi (V)'], D.order.map((i, r) => TR([r + 1, nm(i), f(D.P[i].v, 4)], r ? '' : 'tot')));
+            $('steps').innerHTML = h;
+        }
+
+        function renderAlt() {
+            $('cl').innerHTML = alts.length ? alts.map(id => `<div class="cd" data-id="${id}"><span class="lb">${lab[id]}</span><div><b>Titik ${id}</b><small>${vals(id).join(' &middot; ')}</small></div><button data-del="${id}" aria-label="Hapus titik ${id}">Hapus</button></div>`).join('') : '<div class="cempty">Belum ada kandidat. Klik titik di peta untuk menambah.</div>';
+        }
+        function refresh() { renderAlt(); drawPins1(); renderResult(); }
+
+        // interaksi 
+        const freeLabel = () => [...LET].find(ch => !Object.values(lab).includes(ch));
+        function setAlts(ids) { alts = []; lab = {}; ids.forEach(id => { alts.push(id); lab[id] = freeLabel(); }); }
+        function addAlt(id) {
+            if (alts.includes(id)) { $('msg').textContent = 'Titik itu sudah menjadi kandidat.'; return; }
+            if (alts.length >= MAXALT) { $('msg').textContent = 'Maksimal ' + MAXALT + ' kandidat.'; return; }
+            alts.push(id); lab[id] = freeLabel(); $('msg').textContent = ''; refresh();
+        }
+        map1.on('click', e => {
+            if (!feats.length) return;
+            let best = null, bd = 1e9;
+            const kx = 111320 * Math.cos(e.latlng.lat * Math.PI / 180), ky = 110574;
+            for (const p of feats) {
+                const d = Math.hypot((p.lon - e.latlng.lng) * kx, (p.lat - e.latlng.lat) * ky);
+                if (d < bd) { bd = d; best = p; }
+            }
+            if (bd > SNAP) { $('msg').textContent = 'Di luar area studi (titik grid terdekat ' + Math.round(bd) + ' m). Klik di dalam Jakarta Selatan.'; return; }
+            addAlt(best.id_titik);
+        });
+        $('cl').onclick = e => {
+            const d = e.target.closest('[data-del]');
+            if (d) { const id = +d.dataset.del; alts = alts.filter(x => x !== id); delete lab[id]; $('msg').textContent = ''; refresh(); return; }
+            const c = e.target.closest('[data-id]');
+            if (c) { const p = byId[c.dataset.id]; if (p) map1.setView([p.lat, p.lon], Math.max(map1.getZoom(), 15)); }
+        };
+        $('rank').onclick = e => {
+            const c = e.target.closest('[data-id]');
+            if (!c) return;
+            const p = byId[c.dataset.id], mk = m2[c.dataset.id];
+            if (p) { map2.setView([p.lat, p.lon], Math.max(map2.getZoom(), 15)); if (mk) mk.openPopup(); }
+            $('map2').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        };
+        document.addEventListener('input', e => {
+            const t = e.target;
+            if (t.dataset.p !== undefined) {
+                pw[t.dataset.p] = +t.value; t.parentElement.className = tint(+t.value);
+                const [a, b] = t.dataset.p.split('-');
+                $(`mx-l-${b}-${a}`).textContent = fr(1 / sv(+t.value));
+                renderResult();
+            }
+        });
+        document.addEventListener('click', e => {
+            if (e.target.id === 'fix') {
+                SUG.forEach(g => {
+                    pw[g.key] = g.s;
+                    const se = document.querySelector(`select[data-p="${g.key}"]`);
+                    se.value = g.s; se.parentElement.className = tint(g.s);
+                    $(`mx-l-${g.j}-${g.i}`).textContent = fr(1 / sv(g.s));
+                });
+                renderResult();
+            }
+        });
+        $('rstW').onclick = () => { pw = {}; buildPairs(); renderResult(); };
+        $('rstA').onclick = () => { setAlts(DEF_IDS.filter(i => byId[i])); $('msg').textContent = ''; refresh(); };
+        $('clrA').onclick = () => { setAlts([]); $('msg').textContent = ''; refresh(); };
+
+        // data 
+        const get = u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
+        const dot = (r, fill, op) => (f, ll) => L.circleMarker(ll, { radius: r, weight: 0, fillColor: fill, fillOpacity: op, bubblingMouseEvents: false });
+        const OV = [
+            {
+                name: 'Batas Jakarta Selatan', sym: lineSy, url: 'hasil/batas_jaksel.geojson', on: [1, 1],
+                opt: () => ({ style: { color: '#0d9f6e', weight: 2, fill: false, dashArray: '6 4' }, interactive: false })
+            },
+            {
+                name: 'SPKLU eksisting', sym: dotSy('#dc2626'), url: 'hasil/spklu_eksisting.geojson', on: [1, 1],
+                prep: g => ({ type: 'FeatureCollection', features: g.features.filter(f => { const [x, y] = f.geometry.coordinates; return x > 106.6 && x < 107.05 && y > -6.5 && y < -6.05; }) }),
+                opt: () => ({
+                    pointToLayer: (f, ll) => L.circleMarker(ll, { radius: 4, color: '#fff', weight: 1, fillColor: '#dc2626', fillOpacity: .9, bubblingMouseEvents: false }),
+                    onEachFeature: (f, l) => l.bindPopup(`<b>${esc(f.properties.location_name)}</b><br>${esc(f.properties.operator_brand)}<br>Daya: ${esc(f.properties.station_power_kW)} kW`)
+                })
+            },
+            {
+                name: 'Gardu', sym: dotSy('#f59e0b'), url: 'hasil/gardu.geojson', on: [0, 0],
+                opt: () => ({ pointToLayer: dot(3, '#f59e0b', .9), onEachFeature: (f, l) => l.bindPopup(esc(f.properties.name || 'Gardu')) })
+            },
+            {
+                name: 'Pusat aktivitas', sym: dotSy('#7c3aed'), url: 'hasil/pusat_aktivitas.geojson', on: [0, 0],
+                opt: () => ({ pointToLayer: dot(3, '#7c3aed', .8), onEachFeature: (f, l) => l.bindPopup(esc((f.properties.name || '-') + ' (' + (f.properties.jenis || '-') + ')')) })
+            }
+        ];
+        OV.forEach(o => get(o.url).then(g => {
+            const data = o.prep ? o.prep(g) : g;
+            [[map1, ctl1], [map2, ctl2]].forEach(([m, ctl], k) => {
+                const l = L.geoJSON(data, o.opt());
+                ctl.addOverlay(l, LBL(o.sym, o.name));
+                if (o.on[k]) l.addTo(m);
+            });
+        }).catch(() => { }));
+
+        buildPairs(); setAlts([]); refresh();
+        get('hasil/alternatif_spklu.geojson').then(g => {
+            feats = g.features.map(f => ({ ...f.properties, lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1] }));
+            feats.forEach(p => byId[p.id_titik] = p);
+            const grid = L.layerGroup(feats.map(p => L.circleMarker([p.lat, p.lon], { radius: 2, weight: 0, fillColor: '#475467', fillOpacity: .5, interactive: false })));
+            ctl1.addOverlay(grid, LBL(dotSy('#475467'), 'Titik kandidat (grid 250 m)')); grid.addTo(map1);
+            setAlts(DEF_IDS.filter(i => byId[i])); refresh();
+        }).catch(() => { $('msg').textContent = 'Gagal memuat hasil/alternatif_spklu.geojson. Jalankan lewat server (mis. Live Server di VS Code), bukan dengan membuka file langsung.'; });
+    </script>
+</body>
+
+</html>
